@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,31 +8,128 @@
     <title>Galaksi Pecahan - Stasiun Belajar</title>
     <link rel="stylesheet" href="css/style.css">
     <style>
-        .station-panel { max-width: 800px; margin: 24px auto; }
-        .objective-banner { background: linear-gradient(135deg, rgba(0,229,255,0.1), rgba(57,255,20,0.05));
-            border: 1px solid rgba(0,229,255,0.2); border-radius: var(--radius-md); padding: 20px; margin-bottom: 24px; }
-        .objective-banner h3 { color: var(--plasma-cyan); font-family: 'Baloo 2'; font-size: 1.1rem; margin-bottom: 6px; }
-        .objective-banner p { color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5; }
-        .step-content { display: none; animation: fadeIn 0.5s ease; }
-        .step-content.active { display: block; }
-        .content-card { margin-bottom: 20px; }
-        .content-card h2 { font-family: 'Baloo 2'; font-size: 1.6rem; color: var(--star-gold); margin-bottom: 12px; }
-        .content-card p { color: var(--text-secondary); line-height: 1.7; font-size: 1rem; margin-bottom: 12px; }
-        .video-wrapper { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;
-            border-radius: var(--radius-md); margin: 16px 0; background: rgba(0,0,0,0.4); }
-        .video-wrapper iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; border-radius: var(--radius-md); }
-        .fraction-visual { display: flex; align-items: center; justify-content: center; gap: 20px;
-            padding: 24px; margin: 16px 0; background: rgba(255,255,255,0.03); border-radius: var(--radius-md); }
-        .fraction-svg-box { text-align: center; }
-        .fraction-svg-box .label { color: var(--text-primary); font-family: 'Baloo 2'; font-weight: 800;
-            font-size: 1.3rem; margin-top: 8px; }
-        .step-nav { display: flex; justify-content: space-between; margin-top: 24px; gap: 12px; }
-        .key-point { background: rgba(255,215,0,0.08); border-left: 4px solid var(--star-gold);
-            padding: 14px 18px; border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-            margin: 12px 0; color: var(--text-primary); font-size: 0.95rem; }
-        .astronaut-idle { font-size: 4rem; text-align: center; animation: breathe 4s ease-in-out infinite; margin: 16px 0; }
+        .station-panel {
+            max-width: 800px;
+            margin: 24px auto;
+        }
+
+        .objective-banner {
+            background: linear-gradient(135deg, rgba(0, 229, 255, 0.1), rgba(57, 255, 20, 0.05));
+            border: 1px solid rgba(0, 229, 255, 0.2);
+            border-radius: var(--radius-md);
+            padding: 20px;
+            margin-bottom: 24px;
+        }
+
+        .objective-banner h3 {
+            color: var(--plasma-cyan);
+            font-family: 'Baloo 2';
+            font-size: 1.1rem;
+            margin-bottom: 6px;
+        }
+
+        .objective-banner p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .step-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .step-content.active {
+            display: block;
+        }
+
+        .content-card {
+            margin-bottom: 20px;
+        }
+
+        .content-card h2 {
+            font-family: 'Baloo 2';
+            font-size: 1.6rem;
+            color: var(--star-gold);
+            margin-bottom: 12px;
+        }
+
+        .content-card p {
+            color: var(--text-secondary);
+            line-height: 1.7;
+            font-size: 1rem;
+            margin-bottom: 12px;
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: var(--radius-md);
+            margin: 16px 0;
+            background: rgba(0, 0, 0, 0.4);
+        }
+
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+            border-radius: var(--radius-md);
+        }
+
+        .fraction-visual {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            padding: 24px;
+            margin: 16px 0;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: var(--radius-md);
+        }
+
+        .fraction-svg-box {
+            text-align: center;
+        }
+
+        .fraction-svg-box .label {
+            color: var(--text-primary);
+            font-family: 'Baloo 2';
+            font-weight: 800;
+            font-size: 1.3rem;
+            margin-top: 8px;
+        }
+
+        .step-nav {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 24px;
+            gap: 12px;
+        }
+
+        .key-point {
+            background: rgba(255, 215, 0, 0.08);
+            border-left: 4px solid var(--star-gold);
+            padding: 14px 18px;
+            border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+            margin: 12px 0;
+            color: var(--text-primary);
+            font-size: 0.95rem;
+        }
+
+        .astronaut-idle {
+            font-size: 4rem;
+            text-align: center;
+            animation: breathe 4s ease-in-out infinite;
+            margin: 16px 0;
+        }
     </style>
 </head>
+
 <body>
     <script src="js/script.js"></script>
     <script>
@@ -171,4 +269,5 @@
         renderStepper();
     </script>
 </body>
+
 </html>
