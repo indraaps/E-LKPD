@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Tentang Kami - Tim pengembang eLKPD Galaksi Pecahan.">
+    <title>Galaksi Pecahan - Tentang Kami</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .about-panel { max-width: 800px; margin: 24px auto; }
+        .team-section { margin-bottom: 36px; }
+        .section-title { font-family: 'Baloo 2'; font-size: 1.5rem; font-weight: 800;
+            color: var(--text-primary); text-align: center; margin-bottom: 16px; }
+        .person-card { background: rgba(0,0,0,0.2); border-radius: var(--radius-md);
+            padding: 28px; max-width: 450px; margin: 0 auto; text-align: center;
+            border: 1px solid var(--glass-border); }
+        .profile-pic { width: 130px; height: 130px; border-radius: 50%; object-fit: cover;
+            border: 4px solid var(--star-gold); margin-bottom: 14px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.4); }
+        .person-name { font-family: 'Baloo 2'; font-size: 1.4rem; font-weight: 900;
+            color: var(--star-gold); margin-bottom: 4px; }
+        .person-role { color: var(--text-secondary); font-size: 1rem; margin: 4px 0; line-height: 1.4; }
+        .dev-details p { font-size: 0.95rem; color: var(--text-secondary); margin: 3px 0; }
+
+        .review-section { margin-top: 36px; }
+        .review-q { margin-bottom: 20px; }
+        .review-q p { font-size: 1.05rem; font-weight: 700; margin-bottom: 10px; }
+        .rating-row { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
+        .r-btn { background: rgba(255,255,255,0.06); border: 2px solid var(--glass-border);
+            border-radius: var(--radius-sm); cursor: pointer; color: var(--text-primary);
+            transition: all 0.3s ease; }
+        .r-btn:hover, .r-btn.selected { background: rgba(255,215,0,0.2); border-color: var(--star-gold);
+            transform: scale(1.05); }
+        .r-emoji { font-size: 2.5rem; padding: 10px 18px; }
+        .r-text { padding: 10px 18px; font-size: 0.9rem; font-weight: 700;
+            display: flex; align-items: center; gap: 8px; }
+        .divider { border: none; border-top: 1px solid var(--glass-border); margin: 36px 0; }
+    </style>
+</head>
+<body>
+    <script src="js/script.js"></script>
+    <script>
+        renderTopNav('Tentang Kami', true, 'dashboard.html');
+
+        document.body.insertAdjacentHTML('beforeend', `
+        <main class="page-container">
+            <div class="glass-panel about-panel">
+                <div class="section-heading">💡 Tentang Kami</div>
+                <div class="section-subtitle">Kenalan dengan tim pembuat Galaksi Pecahan!</div>
+
+                <div class="team-section">
+                    <div class="section-title">👨‍🏫 Dosen Pengampu</div>
+                    <div class="person-card">
+                        <img src="img/dosen.jpg" alt="Foto Dosen Pengampu" class="profile-pic" loading="lazy"
+                            onerror="this.style.display='none';this.insertAdjacentHTML('afterend','<div style=\\'font-size:4rem;margin-bottom:14px\\'>👨‍🏫</div>')">
+                        <div class="person-name">Dr. Hamidah, S.Pd., M.Pd.</div>
+                        <div class="person-role">Dosen Program Studi Pendidikan Guru Sekolah Dasar (PGSD)</div>
+                        <div class="person-role">Fakultas Keguruan dan Ilmu Pendidikan<br>Universitas Jember</div>
+                    </div>
+                </div>
+
+                <div class="team-section">
+                    <div class="section-title">👩‍💻 Pengembang e-LKPD</div>
+                    <div class="person-card">
+                        <img src="img/liyana.jpg" alt="Foto Liyana" class="profile-pic" loading="lazy"
+                            onerror="this.style.display='none';this.insertAdjacentHTML('afterend','<div style=\\'font-size:4rem;margin-bottom:14px\\'>👩‍💻</div>')">
+                        <div class="person-name">Liyana Meylandari</div>
+                        <div class="dev-details">
+                            <p><strong>NIM:</strong> 123456789</p>
+                            <p><strong>Prodi:</strong> PGSD</p>
+                            <p><strong>Fakultas:</strong> Keguruan dan Ilmu Pendidikan</p>
+                            <p><strong>Universitas:</strong> Universitas Jember</p>
+                        </div>
+                    </div>
+                </div>
+
+                <hr class="divider">
+
+                <div class="review-section" style="text-align:center">
+                    <div class="section-title">Beri Review & Bagikan Perasaanmu!</div>
+
+                    <div class="review-q">
+                        <p>1. Bagaimana perasaanmu belajar hari ini?</p>
+                        <div class="rating-row" id="moodRow">
+                            <button class="r-btn r-emoji" data-group="mood" onclick="selectRating(this)" title="Senang Sekali">🤩</button>
+                            <button class="r-btn r-emoji" data-group="mood" onclick="selectRating(this)" title="Senang">😊</button>
+                            <button class="r-btn r-emoji" data-group="mood" onclick="selectRating(this)" title="Biasa Saja">🤔</button>
+                            <button class="r-btn r-emoji" data-group="mood" onclick="selectRating(this)" title="Sedih">😔</button>
+                        </div>
+                    </div>
+
+                    <div class="review-q">
+                        <p>2. Apakah materinya mudah dipahami?</p>
+                        <div class="rating-row" id="understandRow">
+                            <button class="r-btn r-text" data-group="understand" onclick="selectRating(this)"><span>✅</span> Gampang banget!</button>
+                            <button class="r-btn r-text" data-group="understand" onclick="selectRating(this)"><span>🟡</span> Lumayan paham.</button>
+                            <button class="r-btn r-text" data-group="understand" onclick="selectRating(this)"><span>❌</span> Masih bingung.</button>
+                        </div>
+                    </div>
+
+                    <button class="btn-gold" style="margin-top:20px" onclick="submitReview()">Kirim Review 🚀</button>
+                </div>
+            </div>
+        </main>`);
+
+        function selectRating(btn) {
+            const group = btn.dataset.group;
+            document.querySelectorAll(`.r-btn[data-group='${group}']`).forEach(b => b.classList.remove('selected'));
+            btn.classList.add('selected');
+            AudioManager.playClick();
+        }
+
+        function submitReview() {
+            AudioManager.playCorrect();
+            SpaceStore.completeMission('mission5');
+            SpaceStore.addBadge('💎');
+            // Check if all missions complete
+            const progress = SpaceStore.get('lessonProgress');
+            const allDone = Object.values(progress).every(v => v === true);
+            if (allDone) {
+                showCelebration(SpaceStore.get('totalXP'), () => navigasiHalaman('dashboard.html'));
+            } else {
+                alert('Terima kasih reviewnya! 🚀');
+                navigasiHalaman('dashboard.html');
+            }
+        }
+    </script>
+</body>
+</html>
