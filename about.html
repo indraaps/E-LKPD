@@ -8,33 +8,44 @@
     <link rel="stylesheet" href="css/style.css">
     <style>
         .about-panel { max-width: 800px; margin: 24px auto; }
-        .team-section { margin-bottom: 36px; }
         .section-title { font-family: 'Baloo 2'; font-size: 1.5rem; font-weight: 800;
             color: var(--text-primary); text-align: center; margin-bottom: 16px; }
-        .person-card { background: rgba(0,0,0,0.2); border-radius: var(--radius-md);
-            padding: 28px; max-width: 450px; margin: 0 auto; text-align: center;
-            border: 1px solid var(--glass-border); }
-        .profile-pic { width: 130px; height: 130px; border-radius: 50%; object-fit: cover;
-            border: 4px solid var(--star-gold); margin-bottom: 14px;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.4); }
-        .person-name { font-family: 'Baloo 2'; font-size: 1.4rem; font-weight: 900;
-            color: var(--star-gold); margin-bottom: 4px; }
-        .person-role { color: var(--text-secondary); font-size: 1rem; margin: 4px 0; line-height: 1.4; }
-        .dev-details p { font-size: 0.95rem; color: var(--text-secondary); margin: 3px 0; }
+        
+        /* Tambahan CSS untuk struktur profil yang baru */
+        .role-box {
+            background: rgba(0,0,0,0.2); border-radius: var(--radius-md, 15px);
+            padding: 20px; max-width: 500px; margin: 0 auto 20px auto; text-align: center;
+            border: 1px solid var(--glass-border, rgba(255,255,255,0.2));
+        }
+        .role-box h4 { font-family: 'Baloo 2'; font-size: 1.3rem; color: var(--star-gold, #ffd700); margin-bottom: 10px; }
+        .role-box p, .role-box ul { color: var(--text-secondary, #e0e0e0); font-size: 1.05rem; list-style: none; padding: 0; margin: 0; }
+        .role-box ul li { margin-bottom: 6px; }
 
+        .dev-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 16px; margin-top: 20px; }
+        .dev-member { background: rgba(0,0,0,0.2); padding: 15px 10px; border-radius: var(--radius-md, 15px); border: 1px solid var(--glass-border, rgba(255,255,255,0.2)); text-align: center; transition: transform 0.3s ease; }
+        .dev-member:hover { transform: translateY(-5px); border-color: var(--star-gold, #ffd700); }
+        .dev-ava { font-size: 3rem; margin-bottom: 10px; }
+        .dev-name { font-family: 'Baloo 2'; font-weight: 700; color: var(--text-primary, #fff); font-size: 1.1rem; line-height: 1.2; margin-bottom: 5px; }
+        .dev-nim { font-size: 0.9rem; color: var(--star-gold, #ffd700); font-weight: bold; }
+
+        .univ-badge { text-align: center; margin-top: 40px; padding: 20px; background: rgba(255, 215, 0, 0.1); border: 2px dashed var(--star-gold, #ffd700); border-radius: var(--radius-md, 15px); }
+        .univ-badge h3 { font-family: 'Baloo 2'; color: var(--star-gold, #ffd700); font-size: 1.6rem; margin-bottom: 5px; text-shadow: 0 2px 4px rgba(0,0,0,0.5); }
+        .univ-badge h4 { color: var(--text-primary, #fff); font-size: 1.2rem; font-weight: bold; margin: 0; }
+
+        /* CSS Review Form */
         .review-section { margin-top: 36px; }
         .review-q { margin-bottom: 20px; }
         .review-q p { font-size: 1.05rem; font-weight: 700; margin-bottom: 10px; }
         .rating-row { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
-        .r-btn { background: rgba(255,255,255,0.06); border: 2px solid var(--glass-border);
-            border-radius: var(--radius-sm); cursor: pointer; color: var(--text-primary);
+        .r-btn { background: rgba(255,255,255,0.06); border: 2px solid var(--glass-border, rgba(255,255,255,0.2));
+            border-radius: var(--radius-sm, 10px); cursor: pointer; color: var(--text-primary, #fff);
             transition: all 0.3s ease; }
-        .r-btn:hover, .r-btn.selected { background: rgba(255,215,0,0.2); border-color: var(--star-gold);
+        .r-btn:hover, .r-btn.selected { background: rgba(255,215,0,0.2); border-color: var(--star-gold, #ffd700);
             transform: scale(1.05); }
         .r-emoji { font-size: 2.5rem; padding: 10px 18px; }
         .r-text { padding: 10px 18px; font-size: 0.9rem; font-weight: 700;
             display: flex; align-items: center; gap: 8px; }
-        .divider { border: none; border-top: 1px solid var(--glass-border); margin: 36px 0; }
+        .divider { border: none; border-top: 1px solid var(--glass-border, rgba(255,255,255,0.2)); margin: 36px 0; }
     </style>
 </head>
 <body>
@@ -45,33 +56,40 @@
         document.body.insertAdjacentHTML('beforeend', `
         <main class="page-container">
             <div class="glass-panel about-panel">
-                <div class="section-heading">💡 Tentang Kami</div>
-                <div class="section-subtitle">Kenalan dengan tim pembuat Galaksi Pecahan!</div>
+                <div class="section-heading" style="text-align:center; font-size:2rem; margin-bottom:5px;">💡 Tentang Kami</div>
+                <div class="section-subtitle" style="text-align:center; margin-bottom:30px;">Kenalan dengan tim pembuat Galaksi Pecahan!</div>
 
-                <div class="team-section">
-                    <div class="section-title">👨‍🏫 Dosen Pengampu</div>
-                    <div class="person-card">
-                        <img src="img/dosen.jpg" alt="Foto Dosen Pengampu" class="profile-pic" loading="lazy"
-                            onerror="this.style.display='none';this.insertAdjacentHTML('afterend','<div style=\\'font-size:4rem;margin-bottom:14px\\'>👨‍🏫</div>')">
-                        <div class="person-name">Dr. Hamidah, S.Pd., M.Pd.</div>
-                        <div class="person-role">Dosen Program Studi Pendidikan Guru Sekolah Dasar (PGSD)</div>
-                        <div class="person-role">Fakultas Keguruan dan Ilmu Pendidikan<br>Universitas Jember</div>
-                    </div>
+                <div class="role-box">
+                    <h4>👨‍🏫 Dosen Pembimbing</h4>
+                    <p>🎓 Dr. Fara Firgianita Pangadongan, M.Pd</p>
                 </div>
 
-                <div class="team-section">
-                    <div class="section-title">👩‍💻 Pengembang e-LKPD</div>
-                    <div class="person-card">
-                        <img src="img/liyana.jpg" alt="Foto Liyana" class="profile-pic" loading="lazy"
-                            onerror="this.style.display='none';this.insertAdjacentHTML('afterend','<div style=\\'font-size:4rem;margin-bottom:14px\\'>👩‍💻</div>')">
-                        <div class="person-name">Liyana Meylandari</div>
-                        <div class="dev-details">
-                            <p><strong>NIM:</strong> 123456789</p>
-                            <p><strong>Prodi:</strong> PGSD</p>
-                            <p><strong>Fakultas:</strong> Keguruan dan Ilmu Pendidikan</p>
-                            <p><strong>Universitas:</strong> Universitas Jember</p>
-                        </div>
+                <div class="role-box">
+                    <h4>👩‍🏫 Dosen Validator</h4>
+                    <ul>
+                        <li>✨ Hetty Diana Septika, S.Pd., M.Pd</li>
+                        <li>✨ Fitri Aidah Sari, M.Pd</li>
+                        <li>✨ Ince Raudiah Zahra, S.Pd., M.Pd</li>
+                    </ul>
+                </div>
+                
+                <div style="position: relative; margin-top: 55px; padding: 35px 10px 10px 10px; border-radius: 20px; border: 4px dashed rgba(255,255,255,0.3);">
+                    <div style="background: var(--d-red, #e74c3c); color: white; padding: 8px 36px; border-radius: 35px; font-family: 'Baloo 2', cursive; font-size: 1.8rem; border: 4px solid var(--d-black, #2d3436); box-shadow: -6px 6px 0 var(--d-black, #2d3436); position: absolute; top: -30px; left: 50%; transform: translateX(-50%); z-index: 5; text-shadow: 2px 2px 0 var(--d-black, #2d3436), -1px -1px 0 var(--d-black, #2d3436), 1px -1px 0 var(--d-black, #2d3436), -1px 1px 0 var(--d-black, #2d3436), 1px 1px 0 var(--d-black, #2d3436); white-space: nowrap; font-weight: 800;">
+                        🌟 Tim Penyusun
                     </div>
+                    <div class="dev-grid">
+                        <div class="dev-member"><div class="dev-ava">👦🏻</div><div class="dev-name">Andi M. Afif Aditya</div><div class="dev-nim">2405116127</div></div>
+                        <div class="dev-member"><div class="dev-ava">👧🏻</div><div class="dev-name">Reski Amelia</div><div class="dev-nim">2405116130</div></div>
+                        <div class="dev-member"><div class="dev-ava">👧🏻</div><div class="dev-name">Nur Cinta R.</div><div class="dev-nim">2405116136</div></div>
+                        <div class="dev-member"><div class="dev-ava">👧🏻</div><div class="dev-name">Khayriah</div><div class="dev-nim">2405116145</div></div>
+                        <div class="dev-member"><div class="dev-ava">👧🏻</div><div class="dev-name">Maria Gabriella L.</div><div class="dev-nim">2405116146</div></div>
+                        <div class="dev-member"><div class="dev-ava">👧🏻</div><div class="dev-name">Melisa Effendi</div><div class="dev-nim">2405116149</div></div>
+                    </div> 
+                </div>
+
+                <div class="univ-badge">
+                    <h3>🔥 PGSD E 🔥</h3>
+                    <h4>UNIVERSITAS MULAWARMAN</h4>
                 </div>
 
                 <hr class="divider">
@@ -107,21 +125,30 @@
             const group = btn.dataset.group;
             document.querySelectorAll(`.r-btn[data-group='${group}']`).forEach(b => b.classList.remove('selected'));
             btn.classList.add('selected');
-            AudioManager.playClick();
+            if(typeof AudioManager !== 'undefined') AudioManager.playClick();
         }
 
         function submitReview() {
-            AudioManager.playCorrect();
-            SpaceStore.completeMission('mission5');
-            SpaceStore.addBadge('💎');
-            // Check if all missions complete
-            const progress = SpaceStore.get('lessonProgress');
-            const allDone = Object.values(progress).every(v => v === true);
-            if (allDone) {
-                showCelebration(SpaceStore.get('totalXP'), () => navigasiHalaman('dashboard.html'));
-            } else {
-                alert('Terima kasih reviewnya! 🚀');
+            if(typeof AudioManager !== 'undefined') AudioManager.playCorrect();
+            if(typeof SpaceStore !== 'undefined') {
+                SpaceStore.completeMission('mission5');
+                SpaceStore.addBadge('💎');
+                
+                // Cek misi
+                const progress = SpaceStore.get('lessonProgress');
+                if(progress) {
+                    const allDone = Object.values(progress).every(v => v === true);
+                    if (allDone) {
+                        showCelebration(SpaceStore.get('totalXP'), () => navigasiHalaman('dashboard.html'));
+                        return;
+                    }
+                }
+            }
+            alert('Terima kasih reviewnya! 🚀');
+            if(typeof navigasiHalaman !== 'undefined') {
                 navigasiHalaman('dashboard.html');
+            } else {
+                window.location.href = 'dashboard.html';
             }
         }
     </script>
