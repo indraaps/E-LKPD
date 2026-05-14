@@ -81,52 +81,211 @@
     </style>
 </head>
 <body>
+    <audio id="clapSound" src="sound/clap.mp3"></audio>
     <script src="js/script.js"></script>
     <script>
         renderTopNav('Game Pizza Planet', true, 'dashboard.html');
 
         // ============ QUESTION DATABASE ============
-        const questions = [
-            { id:'q1', type:'mc', q:'Alien membagi 1 kue 🎂 menjadi 2 bagian. Kamu mengambil 1 bagian. Berapa bagianmu?',
-              pizza: {total:2, filled:1, color:'var(--comet-orange)'},
-              options:['1/2','1/4','2/2','1/3'], correct:'1/2',
-              hint:'Perhatikan gambar kue! Dibagi 2 dan diambil 1. Penyebutnya 2, pembilangnya 1.' },
-            { id:'q2', type:'mc', q:'Ada 4 potong semangka 🍉. Temanmu memakan 1 potong. Berapa pecahan yang dimakan?',
-              pizza: {total:4, filled:1, color:'var(--aurora-green)'},
-              options:['1/2','1/4','3/4','4/4'], correct:'1/4',
-              hint:'Total potongan ada 4 (penyebut). Yang dimakan 1 (pembilang). Jadi jawabannya 1/...' },
-            { id:'q3', type:'mc', q:'Ibu memotong cokelat 🍫 menjadi 3 bagian. Kamu memakan 2 bagian. Berapa pecahannya?',
-              pizza: {total:3, filled:2, color:'var(--nova-pink)'},
-              options:['1/3','2/3','3/3','1/2'], correct:'2/3',
-              hint:'3 bagian total, 2 bagian dimakan. Pembilang = yang dimakan!' },
-            { id:'q4', type:'dnd', q:'Tarik pecahan yang benar ke kotak! Pizza dipotong 8, dimakan 4 potong.',
-              pizza: {total:8, filled:4, color:'var(--plasma-cyan)'},
-              dragOptions:['2/8','4/8','6/8','8/8'], correct:'4/8',
-              hint:'Hitung potongan yang berwarna pada pizza! Itulah pembilangnya.' },
-            { id:'q5', type:'mc', q:'Terdapat 5 bintang ⭐. Kamu menangkap 3 bintang. Berapa pecahan yang kamu tangkap?',
-              pizza: {total:5, filled:3, color:'var(--star-gold)'},
-              options:['3/5','2/5','5/5','1/5'], correct:'3/5',
-              hint:'5 bintang total, 3 ditangkap. Tulis sebagai pembilang/penyebut!' },
-        ];
+        // ============ QUESTION DATABASE ============
+const questions = [
+    {
+        id:'q1',
+        type:'mc',
+        q:'Adit membeli 1 pizza yang dipotong menjadi 8 bagian sama besar. Ia memakan 3 potong pizza. Pecahan yang menunjukkan bagian pizza yang dimakan Adit adalah …',
+        pizza:{ total:8, filled:3, color:'var(--comet-orange)' },
+        options:['3/8','5/8','8/3','1/8'],
+        correct:'3/8',
+        hint:'Pizza dibagi 8 bagian dan yang dimakan 3 bagian. Jadi pecahannya 3/8.'
+    },
+
+    {
+        id:'q2',
+        type:'mc',
+        q:'Sebuah pizza dipotong menjadi 6 bagian sama besar. Jika Cinta makan 2 potong, maka sisa pizza adalah …',
+        pizza:{ total:6, filled:4, color:'var(--aurora-green)' },
+        options:['2/6','3/6','4/6','5/6'],
+        correct:'4/6',
+        hint:'Total pizza 6 bagian. Dimakan 2, berarti sisa 4 bagian.'
+    },
+
+    {
+        id:'q3',
+        type:'mc',
+        q:'Reski memiliki pizza yang dipotong menjadi 4 bagian sama besar. Jika ia memakan 1 bagian, maka pecahan pizza yang belum dimakan adalah …',
+        pizza:{ total:4, filled:3, color:'var(--nova-pink)' },
+        options:['1/4','2/4','3/4','4/4'],
+        correct:'3/4',
+        hint:'Pizza ada 4 bagian. Dimakan 1, sisa 3 bagian.'
+    },
+
+    {
+        id:'q4',
+        type:'mc',
+        q:'Pizza Maria dipotong menjadi 10 bagian sama besar. Jika 5 potong dimakan, maka pecahan pizza yang dimakan adalah …',
+        pizza:{ total:10, filled:5, color:'var(--plasma-cyan)' },
+        options:['1/10','5/10','10/5','5/5'],
+        correct:'5/10',
+        hint:'Yang dimakan ada 5 dari total 10 bagian.'
+    },
+
+    {
+        id:'q5',
+        type:'mc',
+        q:'Caca dan temannya makan pizza bersama. Pizza dipotong menjadi 8 bagian. Jika Caa makan 4 bagian, maka pecahan pizza yang dimakan Caa adalah …',
+        pizza:{ total:8, filled:4, color:'var(--star-gold)' },
+        options:['1/8','2/8','4/8','8/4'],
+        correct:'4/8',
+        hint:'Pizza terdiri dari 8 bagian dan yang dimakan 4 bagian.'
+    },
+
+    {
+        id:'q6',
+        type:'mc',
+        q:'Sebuah pizza dipotong menjadi 12 bagian sama besar. Ria makan 6 bagian. Pecahan yang tepat adalah …',
+        pizza:{ total:12, filled:6, color:'var(--aurora-green)' },
+        options:['6/12','12/6','3/12','1/12'],
+        correct:'6/12',
+        hint:'Yang dimakan 6 bagian dari total 12 bagian.'
+    },
+
+    {
+        id:'q7',
+        type:'mc',
+        q:'Adit memiliki 1 pizza utuh. Pizza tersebut dipotong menjadi 5 bagian sama besar. Jika belum ada yang dimakan, maka pecahan pizza utuh adalah …',
+        pizza:{ total:5, filled:5, color:'var(--comet-orange)' },
+        options:['1/5','5/5','4/5','0/5'],
+        correct:'5/5',
+        hint:'Semua bagian masih utuh, berarti seluruh pizza = 5/5.'
+    },
+
+    {
+        id:'q8',
+        type:'mc',
+        q:'Pizza dipotong menjadi 9 bagian sama besar. Jika Cinta makan 1 bagian, maka pecahan sisa pizza adalah …',
+        pizza:{ total:9, filled:8, color:'var(--nova-pink)' },
+        options:['1/9','8/9','9/8','7/9'],
+        correct:'8/9',
+        hint:'Total pizza 9 bagian, dimakan 1 bagian, sisa 8 bagian.'
+    },
+
+    {
+        id:'q9',
+        type:'mc',
+        q:'Reski memesan pizza yang dipotong menjadi 8 bagian. Ia memberikan 2 bagian kepada temannya. Pecahan pizza yang diberikan adalah …',
+        pizza:{ total:8, filled:2, color:'var(--plasma-cyan)' },
+        options:['2/8','6/8','8/2','1/8'],
+        correct:'2/8',
+        hint:'Yang diberikan ke teman ada 2 bagian dari total 8 bagian.'
+    },
+
+    {
+        id:'q10',
+        type:'mc',
+        q:'Sebuah pizza dipotong menjadi 7 bagian sama besar. Jika Maria makan semua potongan pizza, maka pecahan pizza yang dimakan adalah …',
+        pizza:{ total:7, filled:7, color:'var(--star-gold)' },
+        options:['1/7','6/7','7/7','0/7'],
+        correct:'7/7',
+        hint:'Semua pizza dimakan, jadi seluruh bagian = 7/7.'
+    }
+];
 
         let currentQ = 0, score = 0, gameXP = 0;
 
-        function renderPizzaSVG(cfg) {
-            const r = 60, cx = 75, cy = 75;
-            let paths = '';
-            for (let i = 0; i < cfg.total; i++) {
-                const a1 = (i * 360 / cfg.total - 90) * Math.PI / 180;
-                const a2 = ((i + 1) * 360 / cfg.total - 90) * Math.PI / 180;
-                const x1 = cx + r * Math.cos(a1), y1 = cy + r * Math.sin(a1);
-                const x2 = cx + r * Math.cos(a2), y2 = cy + r * Math.sin(a2);
-                const large = (360 / cfg.total > 180) ? 1 : 0;
-                const fill = i < cfg.filled ? cfg.color : 'rgba(255,255,255,0.08)';
-                paths += `<path d="M${cx},${cy} L${x1},${y1} A${r},${r} 0 ${large},1 ${x2},${y2} Z" fill="${fill}" stroke="var(--star-gold)" stroke-width="2"/>`;
-            }
-            return `<svg width="150" height="150" viewBox="0 0 150 150">
-                <circle cx="${cx}" cy="${cy}" r="${r+2}" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="2"/>
-                ${paths}</svg>`;
+       function renderPizzaSVG(cfg) {
+    const size = 220;
+    const cx = 110;
+    const cy = 110;
+    const r = 85;
+
+    let slices = '';
+    let toppings = '';
+
+    for (let i = 0; i < cfg.total; i++) {
+
+        const startAngle = ((i * 360 / cfg.total) - 90) * Math.PI / 180;
+        const endAngle = ((((i + 1) * 360 / cfg.total)) - 90) * Math.PI / 180;
+
+        const x1 = cx + r * Math.cos(startAngle);
+        const y1 = cy + r * Math.sin(startAngle);
+
+        const x2 = cx + r * Math.cos(endAngle);
+        const y2 = cy + r * Math.sin(endAngle);
+
+        const largeArc = (360 / cfg.total > 180) ? 1 : 0;
+
+        // WARNA POTONGAN
+        const fillColor =
+            i < cfg.filled
+                ? '#ffb347'
+                : 'rgba(255,255,255,0.08)';
+
+        // POTONGAN PIZZA
+        slices += `
+            <path
+                d="M${cx},${cy}
+                   L${x1},${y1}
+                   A${r},${r} 0 ${largeArc},1 ${x2},${y2}
+                   Z"
+                fill="${fillColor}"
+                stroke="#5a2d0c"
+                stroke-width="2"
+            />
+        `;
+
+        // TOPPING PEPERONI
+        if (i < cfg.filled) {
+            const midAngle = (startAngle + endAngle) / 2;
+
+            const tx = cx + (r * 0.55) * Math.cos(midAngle);
+            const ty = cy + (r * 0.55) * Math.sin(midAngle);
+
+            toppings += `
+                <circle cx="${tx}" cy="${ty}" r="10"
+                    fill="#d62828"
+                    stroke="#8b0000"
+                    stroke-width="2"/>
+
+                <circle cx="${tx-10}" cy="${ty+8}" r="6"
+                    fill="#ff0000aa"/>
+
+                <circle cx="${tx+12}" cy="${ty-6}" r="5"
+                    fill="#ff0000aa"/>
+            `;
         }
+    }
+
+    return `
+    <svg width="${size}" height="${size}" viewBox="0 0 220 220">
+
+        <!-- SHADOW -->
+        <circle cx="${cx}" cy="${cy+6}" r="${r+18}"
+            fill="rgba(0,0,0,0.25)"/>
+
+        <!-- ROTI PINGGIR -->
+        <circle cx="${cx}" cy="${cy}" r="${r+14}"
+            fill="#d97706"
+            stroke="#92400e"
+            stroke-width="5"/>
+
+        <!-- KEJU -->
+        <circle cx="${cx}" cy="${cy}" r="${r}"
+            fill="#ffd166"/>
+
+        <!-- POTONGAN -->
+        ${slices}
+
+        <!-- TOPPING -->
+        ${toppings}
+
+        <!-- GARIS POTONG -->
+        <circle cx="${cx}" cy="${cy}" r="${r}"
+            fill="none"
+            stroke="#5a2d0c"
+            stroke-width="3"/>
+    </svg>
+    `;
+}
 
         function loadQuestion() {
             const q = questions[currentQ];
@@ -265,7 +424,7 @@
             }
         }
 
-        function handleCorrect() {
+function handleCorrect() {
             AudioManager.playCorrect();
             SpaceStore.registerCorrectAnswer();
             const timeBonus = 50; // simplified
@@ -274,19 +433,130 @@
             score += xpEarned;
             document.getElementById('feedback').innerHTML = `<span class="fb-correct">✅ Benar! +${xpEarned} XP ${SpaceStore.get('isOnFire') ? '🔥' : ''}</span>`;
             updateComboUI();
+            
             setTimeout(() => {
                 currentQ++;
                 if (currentQ >= questions.length) {
-                    SpaceStore.completeMission('mission2');
-                    SpaceStore.addBadge('🌟');
-                    showCelebration(score, () => navigasiHalaman('dashboard.html'));
+
+                    // SOUND APRESIASI
+                    if (typeof AudioManager !== 'undefined' && AudioManager.playLevelUp) {
+                        AudioManager.playLevelUp();
+                    }
+
+                    try {
+                        SpaceStore.completeMission('mission2');
+                        SpaceStore.addBadge('🌟');
+                    } catch(e) { console.log(e); }
+
+                    // TAMPILAN AKHIR YANG LEBIH KEREN
+                    document.getElementById('gameArea').innerHTML = `
+                        <style>
+                            .result-panel-cool {
+                                text-align: center;
+                                padding: 40px 20px;
+                                animation: popIn 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+                            }
+                            .stars-container {
+                                font-size: 3.5rem;
+                                margin-bottom: 10px;
+                                letter-spacing: 5px;
+                                filter: drop-shadow(0 0 15px rgba(255, 215, 0, 0.8));
+                                animation: starBounce 1s ease forwards;
+                            }
+                            .result-title {
+                                font-size: 2.8rem;
+                                font-weight: 900;
+                                color: #ffffff;
+                                text-shadow: 0 0 15px var(--plasma-cyan, #00e5ff), 0 0 30px var(--plasma-cyan, #00e5ff);
+                                margin-bottom: 5px;
+                                font-family: 'Baloo 2', sans-serif;
+                            }
+                            .result-subtitle {
+                                font-size: 1.2rem;
+                                color: #b0bec5;
+                                margin-bottom: 30px;
+                            }
+                            .glow-score-box {
+                                background: rgba(0, 0, 0, 0.3);
+                                border: 2px solid var(--star-gold, #ffd700);
+                                border-radius: 20px;
+                                padding: 20px;
+                                display: inline-block;
+                                margin-bottom: 30px;
+                                box-shadow: 0 0 20px rgba(255, 215, 0, 0.2) inset, 0 0 20px rgba(255, 215, 0, 0.4);
+                                transform: scale(1);
+                                transition: transform 0.3s ease;
+                            }
+                            .glow-score-box:hover {
+                                transform: scale(1.05);
+                            }
+                            .score-label {
+                                font-size: 1rem;
+                                color: var(--star-gold, #ffd700);
+                                text-transform: uppercase;
+                                letter-spacing: 2px;
+                                margin-bottom: 5px;
+                            }
+                            .score-number {
+                                font-size: 4rem;
+                                font-weight: 900;
+                                color: white;
+                                text-shadow: 0 0 10px rgba(255,255,255,0.8);
+                                line-height: 1;
+                            }
+                            .btn-space {
+                                background: linear-gradient(135deg, var(--plasma-cyan, #00e5ff), #0077ff);
+                                color: white;
+                                font-size: 1.3rem;
+                                font-weight: 800;
+                                font-family: 'Baloo 2', sans-serif;
+                                padding: 16px 32px;
+                                border: none;
+                                border-radius: 50px;
+                                cursor: pointer;
+                                transition: all 0.3s ease;
+                                box-shadow: 0 8px 25px rgba(0, 229, 255, 0.4);
+                            }
+                            .btn-space:hover {
+                                transform: translateY(-5px) scale(1.05);
+                                box-shadow: 0 12px 30px rgba(0, 229, 255, 0.6);
+                            }
+                            
+                            @keyframes popIn {
+                                0% { transform: scale(0.8); opacity: 0; }
+                                100% { transform: scale(1); opacity: 1; }
+                            }
+                            @keyframes starBounce {
+                                0% { transform: translateY(-30px) scale(0.5); opacity: 0; }
+                                50% { transform: translateY(10px) scale(1.2); }
+                                100% { transform: translateY(0) scale(1); opacity: 1; }
+                            }
+                        </style>
+
+                        <div class="result-panel-cool">
+                            <div class="stars-container">⭐⭐⭐</div>
+                            
+                            <h1 class="result-title">MISI SELESAI! 🚀</h1>
+                            <div class="result-subtitle">Kamu berhasil menaklukkan resep rahasia Galaksi Pecahan!</div>
+                            
+                            <div class="glow-score-box">
+                                <div class="score-label">Total XP Terkumpul</div>
+                                <div class="score-number">${score}</div>
+                            </div>
+                            
+                            <br>
+                            
+                            <button class="btn-space" onclick="navigasiHalaman('dashboard.html')">
+                                Kembali ke Markas 🛸
+                            </button>
+                        </div>
+                    `;
+
                 } else {
                     loadQuestion();
                 }
-            }, 1500);
-        }
-
-        function handleWrong(qId) {
+            }, 1000);
+        }        function handleWrong(qId) {
             AudioManager.playWrong();
             const attempts = SpaceStore.registerWrongAnswer(qId);
             score = Math.max(0, score - 20);
