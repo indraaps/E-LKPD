@@ -3,60 +3,72 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Space Adventure Fractions - eLKPD Matematika Pecahan untuk siswa SD dengan tema petualangan luar angkasa dan budaya Dayak Kalimantan.">
+    <meta name="description" content="Space Adventure Fractions - eLKPD Matematika Pecahan untuk siswa SD dengan tema petualangan luar angkasa.">
     <title>E-LKPD Matematika - Universitas Mulawarman</title>
     <link rel="stylesheet" href="css/style.css">
     <style>
         .login-wrap {
             min-height: 100vh; display: flex;
             align-items: center; justify-content: center;
-            padding: 24px;
+            padding: 24px; position: relative; overflow: hidden;
+            /* Vibrant space gradient for kids */
+            background: radial-gradient(circle at top right, #3b145e 0%, #111b3d 40%, #0a0e27 100%);
         }
+        
         .login-panel {
             max-width: 500px; width: 100%;
             padding: 50px 40px;
             animation: slideUp 1s cubic-bezier(0.68,-0.55,0.265,1.55);
-            text-align: center;
+            text-align: center; z-index: 10;
+            background: rgba(255,255,255,0.08); /* slightly brighter glass */
+            border: 2px solid rgba(0, 229, 255, 0.3); /* Cyan glowing border */
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5), 0 0 30px rgba(0, 229, 255, 0.1);
         }
+        
         .logo-mascot {
             margin-bottom: 15px;
-            filter: drop-shadow(0 8px 20px rgba(255,215,0,0.4));
+            filter: drop-shadow(0 8px 20px rgba(0, 229, 255, 0.4));
             animation: float 3s ease-in-out infinite;
         }
+        
         .login-title {
             font-family: 'Baloo 2', sans-serif;
             font-size: 2.8rem; font-weight: 900;
-            background: linear-gradient(135deg, var(--star-gold), var(--comet-orange));
+            background: linear-gradient(135deg, var(--plasma-cyan), #b388ff);
             -webkit-background-clip: text; -webkit-text-fill-color: transparent;
             background-clip: text; margin-bottom: 6px;
-            line-height: 1.1;
+            line-height: 1.1; filter: drop-shadow(0 4px 10px rgba(0, 229, 255, 0.2));
         }
-        .login-sub { color: var(--text-primary); font-size: 1.1rem; margin-bottom: 30px; }
         
-        /* Dayak ornament */
+        .login-sub { color: var(--star-gold); font-size: 1.25rem; font-weight: 800; margin-bottom: 30px; letter-spacing: 1px; }
+        
+        /* Dayak ornament - adjusted color to fit vibrant theme */
         .dayak-ornament {
             width: 120px; height: 30px; margin: 0 auto 20px;
-            background: linear-gradient(90deg, transparent, var(--star-gold), transparent);
+            background: linear-gradient(90deg, transparent, var(--plasma-cyan), transparent);
             mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 30'%3E%3Cpath d='M0 15Q15 0 30 15T60 15T90 15T120 15' stroke='white' stroke-width='4' fill='none'/%3E%3Cpath d='M0 15Q15 30 30 15T60 15T90 15T120 15' stroke='white' stroke-width='4' fill='none'/%3E%3C/svg%3E");
             -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 30'%3E%3Cpath d='M0 15Q15 0 30 15T60 15T90 15T120 15' stroke='white' stroke-width='4' fill='none'/%3E%3Cpath d='M0 15Q15 30 30 15T60 15T90 15T120 15' stroke='white' stroke-width='4' fill='none'/%3E%3C/svg%3E");
-            opacity: 0.6;
+            opacity: 0.8;
         }
 
-        /* Floating mascots */
+        /* Floating Astronaut Mascots */
         .mascot-side {
-            position: fixed; font-size: 3rem; animation: float 4s ease-in-out infinite;
-            filter: drop-shadow(0 4px 10px rgba(0,0,0,0.5)); pointer-events: none; z-index: 0;
+            position: absolute; font-size: 4rem; animation: float 4s ease-in-out infinite;
+            filter: drop-shadow(0 4px 15px rgba(0,229,255,0.4)); pointer-events: none; z-index: 1;
         }
-        .mascot-left { left: 5%; bottom: 15%; animation-delay: 0.5s; }
-        .mascot-right { right: 5%; bottom: 20%; animation-delay: 1s; }
+        .mascot-left { left: 10%; top: 20%; animation-delay: 0.5s; }
+        .mascot-right { right: 10%; bottom: 25%; animation-delay: 1s; font-size: 4.5rem; }
+        .mascot-rocket { left: 15%; bottom: 15%; font-size: 3.5rem; animation: float 5s ease-in-out infinite alternate; filter: drop-shadow(0 0 10px rgba(255,107,53,0.5)); }
+        .mascot-planet { right: 15%; top: 15%; font-size: 5rem; animation: breathe 6s ease-in-out infinite; filter: drop-shadow(0 0 20px rgba(255,215,0,0.3)); }
 
         .univ-title {
-            color: var(--star-gold);
+            color: var(--text-primary);
             font-family: 'Baloo 2', sans-serif;
-            font-size: 1.3rem;
+            font-size: 1.25rem;
             margin-bottom: 2px;
             text-transform: uppercase;
             letter-spacing: 1px;
+            font-weight: 700;
         }
 
         .univ-sub {
@@ -64,7 +76,25 @@
             font-size: 0.95rem;
             margin-bottom: 25px;
         }
+        
+        .btn-mulai {
+            display: block; width: 100%; text-decoration: none; padding: 18px; margin-top: 10px;
+            background: linear-gradient(135deg, var(--aurora-green), #00c853);
+            color: #003300; font-family: 'Baloo 2', sans-serif; font-weight: 900; font-size: 1.3rem;
+            border-radius: var(--radius-full); box-shadow: 0 6px 0 #009624, 0 0 20px rgba(57,255,20,0.4);
+            transition: all var(--transition-med); animation: pulseGlow 2s infinite;
+        }
+        .btn-mulai:hover { transform: translateY(-3px); box-shadow: 0 9px 0 #009624, 0 0 30px rgba(57,255,20,0.6); }
+        .btn-mulai:active { transform: translateY(4px); box-shadow: 0 0 0 #009624; }
 
+        @media (max-width: 1024px) {
+            .mascot-left { left: 5%; } .mascot-right { right: 5%; }
+            .mascot-rocket { left: 8%; } .mascot-planet { right: 8%; }
+        }
+        @media (max-width: 768px) {
+            .mascot-left, .mascot-right, .mascot-rocket, .mascot-planet { opacity: 0.4; }
+            .mascot-right { bottom: 10%; } .mascot-left { top: 10%; }
+        }
         @media (max-width: 600px) {
             .login-panel { padding: 35px 24px; }
             .login-title { font-size: 2.2rem; }
@@ -74,26 +104,22 @@
 </head>
 <body>
 
-    <!-- Floating mascots -->
-    <div class="mascot-side mascot-left anim-breathe">🦧</div>
-    <div class="mascot-side mascot-right anim-blink">🦜</div>
-
     <main class="login-wrap">
+        <!-- Floating Space Elements -->
+        <div class="mascot-side mascot-left anim-breathe">👨‍🚀</div>
+        <div class="mascot-side mascot-right anim-float">👩‍🚀</div>
+        <div class="mascot-side mascot-rocket">🚀</div>
+        <div class="mascot-side mascot-planet">🪐</div>
+        
+        <!-- Stars layer from style.css -->
+        <div class="stars-layer layer1"></div>
+        <div class="stars-layer layer2"></div>
+
         <section class="glass-panel login-panel">
             
             <!-- University Logo -->
             <div class="logo-mascot">
-                <svg style="width: 110px; height: 110px;" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-                    <defs>
-                        <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stop-color="#ffd700" />
-                            <stop offset="100%" stop-color="#ffaa00" />
-                        </linearGradient>
-                    </defs>
-                    <path d="M100 10 L180 40 L180 110 C180 160 100 190 100 190 C100 190 20 160 20 110 L20 40 Z" fill="rgba(255,255,255,0.1)" stroke="url(#goldGrad)" stroke-width="8" />
-                    <path d="M100 140 L50 110 L100 80 L150 110 Z" fill="url(#goldGrad)" />
-                    <path d="M100 150 L50 120 M100 150 L150 120" stroke="url(#goldGrad)" stroke-width="6" fill="none" />
-                </svg>
+                <img src="img/univ.png" alt="Logo Universitas" style="width: 105px; height: 105px; object-fit: contain; filter: drop-shadow(0 0 15px rgba(0,229,255,0.4));">
             </div>
             
             <h2 class="univ-title">Universitas Mulawarman</h2>
@@ -102,10 +128,10 @@
             <div class="dayak-ornament"></div>
             
             <h1 class="login-title">Galaksi Pecahan</h1>
-            <p class="login-sub">E-LKPD Interaktif Matematika 🚀</p>
+            <p class="login-sub">Petualangan Astronot Cilik! ✨</p>
 
-            <a href="login.html" class="btn-primary" style="display: block; width: 100%; text-decoration: none; padding: 16px; margin-top: 10px;" onclick="if(typeof AudioManager !== 'undefined') AudioManager.playClick();">
-                Mulai Petualangan! ✨
+            <a href="login.html" class="btn-mulai" onclick="if(typeof AudioManager !== 'undefined') AudioManager.playClick();">
+                Mulai Berpetualang! 🚀
             </a>
 
         </section>
