@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Space Adventure Fractions - eLKPD Matematika Pecahan untuk siswa SD dengan tema petualangan luar angkasa dan budaya Dayak Kalimantan.">
-    <title>Galaksi Pecahan - Mulai Petualangan!</title>
+    <title>E-LKPD Matematika - Universitas Mulawarman</title>
     <link rel="stylesheet" href="css/style.css">
     <style>
         .login-wrap {
@@ -13,38 +13,26 @@
             padding: 24px;
         }
         .login-panel {
-            max-width: 440px; width: 100%;
+            max-width: 500px; width: 100%;
             padding: 50px 40px;
             animation: slideUp 1s cubic-bezier(0.68,-0.55,0.265,1.55);
             text-align: center;
         }
         .logo-mascot {
-            font-size: 5rem; margin-bottom: 10px;
+            margin-bottom: 15px;
             filter: drop-shadow(0 8px 20px rgba(255,215,0,0.4));
             animation: float 3s ease-in-out infinite;
         }
         .login-title {
             font-family: 'Baloo 2', sans-serif;
-            font-size: 2.4rem; font-weight: 900;
+            font-size: 2.8rem; font-weight: 900;
             background: linear-gradient(135deg, var(--star-gold), var(--comet-orange));
             -webkit-background-clip: text; -webkit-text-fill-color: transparent;
             background-clip: text; margin-bottom: 6px;
+            line-height: 1.1;
         }
-        .login-sub { color: var(--text-secondary); font-size: 1rem; margin-bottom: 30px; }
-        .form-group { margin-bottom: 18px; text-align: left; }
-        .form-label {
-            display: block; color: var(--text-primary);
-            font-weight: 700; margin-bottom: 6px; font-size: 0.95rem;
-        }
-        .login-footer {
-            margin-top: 24px; color: var(--text-secondary); font-size: 0.9rem;
-        }
-        .login-footer a {
-            color: var(--plasma-cyan); text-decoration: none; font-weight: 700;
-            transition: color var(--transition-fast);
-        }
-        .login-footer a:hover { color: var(--star-gold); }
-
+        .login-sub { color: var(--text-primary); font-size: 1.1rem; margin-bottom: 30px; }
+        
         /* Dayak ornament */
         .dayak-ornament {
             width: 120px; height: 30px; margin: 0 auto 20px;
@@ -62,10 +50,24 @@
         .mascot-left { left: 5%; bottom: 15%; animation-delay: 0.5s; }
         .mascot-right { right: 5%; bottom: 20%; animation-delay: 1s; }
 
+        .univ-title {
+            color: var(--star-gold);
+            font-family: 'Baloo 2', sans-serif;
+            font-size: 1.3rem;
+            margin-bottom: 2px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .univ-sub {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-bottom: 25px;
+        }
+
         @media (max-width: 600px) {
             .login-panel { padding: 35px 24px; }
-            .login-title { font-size: 1.8rem; }
-            .logo-mascot { font-size: 3.5rem; }
+            .login-title { font-size: 2.2rem; }
             .mascot-side { display: none; }
         }
     </style>
@@ -78,52 +80,37 @@
 
     <main class="login-wrap">
         <section class="glass-panel login-panel">
-            <div class="logo-mascot">🚀</div>
-            <div class="dayak-ornament"></div>
-            <h1 class="login-title">Galaksi Pecahan</h1>
-            <p class="login-sub">Petualangan Matematika Luar Angkasa! 🌌</p>
-
-            <form id="loginForm" autocomplete="off">
-                <div class="form-group">
-                    <label for="username" class="form-label">Siapa Namamu? 😊</label>
-                    <input type="text" id="username" class="input-field" placeholder="Tulis namamu disini..." required aria-required="true">
-                </div>
-
-                <div class="form-group">
-                    <label for="kelas" class="form-label">Kelas Berapa? 🏫</label>
-                    <input type="text" id="kelas" class="input-field" placeholder="Contoh: 3A atau 4..." required aria-required="true">
-                </div>
-
-                <button type="submit" class="btn-primary" style="width:100%">Mulai Petualangan! 🚀</button>
-            </form>
-
-            <div class="login-footer">
-                Ingin coba dulu? <a href="#" id="guestBtn">Masuk sebagai Tamu</a>
+            
+            <!-- University Logo -->
+            <div class="logo-mascot">
+                <svg style="width: 110px; height: 110px;" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#ffd700" />
+                            <stop offset="100%" stop-color="#ffaa00" />
+                        </linearGradient>
+                    </defs>
+                    <path d="M100 10 L180 40 L180 110 C180 160 100 190 100 190 C100 190 20 160 20 110 L20 40 Z" fill="rgba(255,255,255,0.1)" stroke="url(#goldGrad)" stroke-width="8" />
+                    <path d="M100 140 L50 110 L100 80 L150 110 Z" fill="url(#goldGrad)" />
+                    <path d="M100 150 L50 120 M100 150 L150 120" stroke="url(#goldGrad)" stroke-width="6" fill="none" />
+                </svg>
             </div>
+            
+            <h2 class="univ-title">Universitas Mulawarman</h2>
+            <p class="univ-sub">Program Studi PGSD E</p>
+
+            <div class="dayak-ornament"></div>
+            
+            <h1 class="login-title">Galaksi Pecahan</h1>
+            <p class="login-sub">E-LKPD Interaktif Matematika 🚀</p>
+
+            <a href="login.html" class="btn-primary" style="display: block; width: 100%; text-decoration: none; padding: 16px; margin-top: 10px;" onclick="if(typeof AudioManager !== 'undefined') AudioManager.playClick();">
+                Mulai Petualangan! ✨
+            </a>
+
         </section>
     </main>
 
     <script src="js/script.js"></script>
-    <script>
-        document.getElementById('loginForm').addEventListener('submit', function(e) {
-            e.preventDefault();
-            AudioManager.playClick();
-            const username = document.getElementById('username').value.trim();
-            const kelas = document.getElementById('kelas').value.trim();
-            localStorage.setItem('username', username);
-            localStorage.setItem('kelas', kelas);
-            SpaceStore.set({ username, kelas });
-            navigasiHalaman('dashboard.html');
-        });
-
-        document.getElementById('guestBtn').addEventListener('click', function(e) {
-            e.preventDefault();
-            AudioManager.playClick();
-            localStorage.setItem('username', 'Tamu Ceria');
-            localStorage.setItem('kelas', '-');
-            SpaceStore.set({ username: 'Tamu Ceria', kelas: '-' });
-            navigasiHalaman('dashboard.html');
-        });
-    </script>
 </body>
 </html>
